@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form P2H Unit</title>
+
+<style>
+body {
+    font-family: Bahnschrift, sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+    padding: 10px;
+}
+.container {
+    max-width: 500px;
+    margin: auto;
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+}
+.logo {
+    text-align: center;
+    margin-bottom: 10px;
+}
+.logo img {
+    width: 120px;
+}
+h2 {
+    text-align: center;
+    margin: 5px 0;
+}
+label {
+    font-weight: bold;
+}
+input, select, textarea {
+    width: 100%;
+    padding: 8px;
+    margin: 5px 0 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+.checklist {
+    margin-bottom: 10px;
+}
+button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: green;
+    color: white;
+    font-size: 16px;
+    border-radius: 6px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<div class="logo">
+    <img src="download/logo.png" alt="Logo Perusahaan">
+</div>
+
+<h2>FORM P2H UNIT PT. HUTHAMA CAHAYA LANGGENG</h2>
+
+<label>Nama Driver</label>
+<input type="text" id="driver">
+
+<label>No Pol / Unit</label>
+<input type="text" id="unit" placeholder="BM xxxx XX">
+
+<label>Tanggal</label>
+<input type="date" id="tanggal">
+
+<h3>Checklist P2H</h3>
+
+<div class="checklist">
+<label>Oli Mesin</label>
+<select id="oli">
+<option>OK</option>
+<option>Tidak OK</option>
+</select>
+</div>
+
+<div class="checklist">
+<label>Air Radiator</label>
+<select id="radiator">
+<option>OK</option>
+<option>Tidak OK</option>
+</select>
+</div>
+
+<div class="checklist">
+<label>Ban / Track</label>
+<select id="ban">
+<option>OK</option>
+<option>Tidak OK</option>
+</select>
+</div>
+
+<div class="checklist">
+<label>Lampu</label>
+<select id="lampu">
+<option>OK</option>
+<option>Tidak OK</option>
+</select>
+</div>
+
+<div class="checklist">
+<label>Rem</label>
+<select id="rem">
+<option>OK</option>
+<option>Tidak OK</option>
+</select>
+</div>
+
+<label>Catatan Kerusakan</label>
+<textarea id="catatan"></textarea>
+
+<label>Upload Foto</label>
+<input type="file" id="foto" accept="image/*">
+
+<br><br>
+
+<button onclick="kirimWA()">Kirim ke WhatsApp</button>
+
+</div>
+
+<script>
+function kirimWA() {
+    let operator = document.getElementById("operator").value;
+    let unit = document.getElementById("unit").value;
+    let tanggal = document.getElementById("tanggal").value;
+
+    let oli = document.getElementById("oli").value;
+    let radiator = document.getElementById("radiator").value;
+    let ban = document.getElementById("ban").value;
+    let lampu = document.getElementById("lampu").value;
+    let rem = document.getElementById("rem").value;
+
+    let catatan = document.getElementById("catatan").value;
+
+    let pesan = 
+`*LAPORAN P2H UNIT*
+
+Operator: ${operator}
+Unit: ${unit}
+Tanggal: ${tanggal}
+
+*Checklist*
+Oli Mesin: ${oli}
+Air Radiator: ${radiator}
+Ban/Track: ${ban}
+Lampu: ${lampu}
+Rem: ${rem}
+
+Catatan:
+${catatan}`;
+
+    let nomor1 = "6281255797119";
+
+    let url = "https://wa.me/" + nomor1 + "?text=" + encodeURIComponent(pesan);
+
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
